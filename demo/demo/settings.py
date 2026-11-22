@@ -115,7 +115,13 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/' # prefixul adreselor pt CSS JS si imagini
+STATICFILES_DIRS = [BASE_DIR / 'static'] # directoare suplimentare prin care django cauta resurse
+STATIC_ROOT = BASE_DIR / 'staticfiles' # directorul unde comanda collectstatic va aduna resursele pentru publicarea site-ului.
+
+# Media files (Uploaded by users)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 
 # Email
