@@ -3,6 +3,12 @@ from . import views
 
 # lista rutelor aplicatiei
 urlpatterns = [
-    # cand calea aleasa este goala, django executa functia home
-    path("", views.home, name="home"), 
+    # cand calea aleasa este goala, django executa functia loadingscreen
+    path("", views.loadingscreen, name="loadingscreen"),
+    path("login/", views.login, name="login"),
+    path("home/", views.home, name="home"),
+    path("register/", views.register, name="register"),
+    path("chatbot/", views.chatbot, name="chatbot"),
+    path("universities/", views.universities, name="universities"),
+    path("galerie/", views.galerie, name="galerie"),
 ]
