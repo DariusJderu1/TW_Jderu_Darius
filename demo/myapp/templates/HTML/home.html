@@ -1,12 +1,13 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ro">
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Acasă | Comunitatea de Tehnologii Web</title>
-		<link rel="stylesheet" href="../CSS/style.css">
-		<link rel="stylesheet" href="../CSS/home_style.css">
-		<link rel="stylesheet" href="../CSS/cursor.css">
+		<link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+		<link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+		<link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
 	</head>
 
 	<body>
@@ -14,12 +15,12 @@
 			<div class="container">
 				<h1>Comunitatea de Tehnologii Web 2025</h1>
 				<nav aria-label="Navigare principală">
-					<a href="home.html" aria-current="page">Acasă</a>
-					<a href="login.html">Autentificare</a>
-					<a href="register.html">Înregistrare</a>
-					<a href="chatbot.html">Chatbot</a>
-					<a href="universities.html">Universități</a>
-					<a href="galerie.html">Galerie foto</a>
+					<a href="{% url 'home' %}" aria-current="page">Acasă</a>
+					<a href="{% url 'login' %}">Autentificare</a>
+					<a href="{% url 'register' %}">Înregistrare</a>
+					<a href="{% url 'chatbot' %}">Chatbot</a>
+					<a href="{% url 'universities' %}">Universități</a>
+					<a href="{% url 'galerie' %}">Galerie foto</a>
 				</nav>
 			</div>
 		</header>
@@ -29,19 +30,19 @@
 				<div class="column">
 					<h2>Învață tehnologii web</h2>
 					<p>Descoperă cum să construiești pagini web folosind HTML, CSS și JavaScript. Exersează la fiecare laborator și transformă ideile tale în proiecte.</p>
-					<a href="chatbot.html" class="btn">Vezi mai mult</a>
+					<a href="{% url 'chatbot' %}" class="btn">Vezi mai mult</a>
 				</div>
 
 				<div class="column">
 					<h2>Alătură-te comunității</h2>
 					<p>Creează un cont și fă primul pas spre o comunitate de studenți pasionați de dezvoltarea web.</p>
-					<a href="register.html" class="btn">Înregistrează-te</a>
+					<a href="{% url 'register' %}" class="btn">Înregistrează-te</a>
 				</div>
 
 				<div class="column">
 					<h2>Continuă să explorezi</h2>
 					<p>Ai deja un cont? Mergi la pagina de autentificare pentru a continua explorarea proiectului realizat la laborator.</p>
-					<a href="login.html" class="btn">Mergi la login</a>
+					<a href="{% url 'login' %}" class="btn">Mergi la login</a>
 				</div>
 			</section>
 		</main>
@@ -56,6 +57,6 @@
 			</div>
 		</footer>
         
-		<script src="../TS/cursor.js"></script>
+		<script src="{% static 'TS/cursor.js' %}"></script>
 	</body>
 </html>

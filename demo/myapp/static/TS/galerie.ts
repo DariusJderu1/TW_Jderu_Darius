@@ -1,11 +1,13 @@
+const imagesBase = document.getElementById("carousel-image")!.dataset.imagesBase!;
+
 // Array cu imaginile din folderul ../MEDIA
 const images: string[] = [
-	"../MEDIA/carousel/poza1.jpg", // Exemplu de imagine
+	imagesBase + "poza1.jpg", // Exemplu de imagine
 	// Adauga tu inca 2-3 imagini
-	"../MEDIA/carousel/poza2.jpeg",
-	"../MEDIA/carousel/poza3.jpeg",
-	"../MEDIA/carousel/poza4.jpg",
-	"../MEDIA/carousel/poza5.jpeg"
+	imagesBase + "poza2.jpeg",
+	imagesBase + "poza3.jpeg",
+	imagesBase + "poza4.jpg",
+	imagesBase + "poza5.jpeg"
 ];
 
 // Obtinem elementul principal din DOM

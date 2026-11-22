@@ -1,20 +1,21 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ro">
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Universități din România</title>
-		<link rel="stylesheet" href="../CSS/style.css">
-		<link rel="stylesheet" href="../CSS/universities_style.css">
+		<link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+		<link rel="stylesheet" href="{% static 'CSS/universities_style.css' %}">
 	</head>
 
 	<body>
 		<nav class="universities-navigation" aria-label="Navigare principală">
-			<a href="home.html">Acasă</a>
-			<a href="login.html">Autentificare</a>
-			<a href="register.html">Înregistrare</a>
-			<a href="chatbot.html">Chatbot</a>
-			<a href="universities.html" aria-current="page">Universități</a>
+			<a href="{% url 'home' %}">Acasă</a>
+			<a href="{% url 'login' %}">Autentificare</a>
+			<a href="{% url 'register' %}">Înregistrare</a>
+			<a href="{% url 'chatbot' %}">Chatbot</a>
+			<a href="{% url 'universities' %}" aria-current="page">Universități</a>
 		</nav>
 		<div>
 			<h1>Universități din România</h1>
@@ -36,6 +37,6 @@
 			</table>
 		</div>
         
-		<script src="../JS/universities_js.js"></script>
+		<script src="{% static 'JS/universities_js.js' %}"></script>
 	</body>
 </html>

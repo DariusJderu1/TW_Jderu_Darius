@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 	<head>
@@ -5,21 +6,21 @@
 
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Login Page</title>
-		<link rel="stylesheet" href="../CSS/style.css">
-		<link rel="stylesheet" href="../CSS/login_style.css">
+		<link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+		<link rel="stylesheet" href="{% static 'CSS/login_style.css' %}">
 	</head>
 
 	<body>
 		<div class="login-container">
 			<div class="login-image">
-				<img src="../MEDIA/UVT_Info_logo.png" alt="TW Logo">
+				<img src="{% static 'MEDIA/UVT_Info_logo.png' %}" alt="TW Logo">
 			</div>
 
 			<div class="separator"></div>
 
-			<form class="login-form" id="loginForm">
+			<form class="login-form" id="loginForm" data-home-url="{% url 'home' %}">
 				<h2>Login</h2>
-				<p><a href="home.html">Înapoi acasă</a></p>
+				<p><a href="{% url 'home' %}">Înapoi acasă</a></p>
 
 				<input type="email" id="email" placeholder="Email">
 				<input type="password" id="password" placeholder="Parola">
@@ -27,11 +28,11 @@
 				<button type="submit">Login</button>
 
 				<p class="register-text">
-					Nu ai cont? <a href="register.html">Înregistrează-te</a>
+					Nu ai cont? <a href="{% url 'register' %}">Înregistrează-te</a>
 				</p>
 			</form>
 		</div>
         
-		<script src="../JS/login_js.js"></script>
+		<script src="{% static 'JS/login_js.js' %}"></script>
 	</body>
 </html>

@@ -1,30 +1,31 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ro">
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Galerie foto</title>
-		<link rel="stylesheet" href="../CSS/style.css">
-		<link rel="stylesheet" href="../CSS/cursor.css">
-		<link rel="stylesheet" href="../CSS/galerie.css">
+		<link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+		<link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+		<link rel="stylesheet" href="{% static 'CSS/galerie.css' %}">
 	</head>
 
 	<body>
 		
 		<div class="carousel-container"> <!-- Container principal pentru carusel -->
 			<nav class="gallery-navigation" aria-label="Navigare principală">
-				<a href="home.html">Acasă</a>
-				<a href="login.html">Autentificare</a>
-				<a href="register.html">Înregistrare</a>
-				<a href="chatbot.html">Chatbot</a>
-				<a href="universities.html">Universități</a>
-				<a href="galerie.html" aria-current="page">Galerie foto</a>
+				<a href="{% url 'home' %}">Acasă</a>
+				<a href="{% url 'login' %}">Autentificare</a>
+				<a href="{% url 'register' %}">Înregistrare</a>
+				<a href="{% url 'chatbot' %}">Chatbot</a>
+				<a href="{% url 'universities' %}">Universități</a>
+				<a href="{% url 'galerie' %}" aria-current="page">Galerie foto</a>
 			</nav>
 			<div class="carousel-view"> <!-- Container pentru imaginea mare -->
-				<img id="carousel-image" src="../MEDIA/carousel/poza1.jpg" alt="Logo FMI UVT"> <!-- Imaginea curenta din carusel -->
+				<img id="carousel-image" data-images-base="{% static 'MEDIA/carousel/' %}" src="{% static 'MEDIA/carousel/poza1.jpg' %}" alt="Logo FMI UVT"> <!-- Imaginea curenta din carusel -->
 			</div>
 		</div>
         
-		<script src="../TS/galerie.js"></script>
+		<script src="{% static 'TS/galerie.js' %}"></script>
 	</body>
 </html>

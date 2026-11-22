@@ -1,18 +1,19 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ro">
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Înregistrare</title>
-		<link rel="stylesheet" href="../CSS/style.css">
-		<link rel="stylesheet" href="../CSS/register_style.css">
+		<link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+		<link rel="stylesheet" href="{% static 'CSS/register_style.css' %}">
 	</head>
 
 	<body>
 		<main class="page">
 			<section class="card">
 				<h1>Creează un cont</h1>
-				<p><a class="back-home" href="home.html">Înapoi acasă</a></p>
+				<p><a class="back-home" href="{% url 'home' %}">Înapoi acasă</a></p>
 
 				<form class="register-form" action="#" method="post" enctype="multipart/form-data">
 					<div class="row">
@@ -94,7 +95,7 @@
 					</div>
 
 					<p class="login-link">Ai deja cont?
-						<a href="login.html">Mergi la login</a>
+						<a href="{% url 'login' %}">Mergi la login</a>
 					</p>
 				</form>
 			</section>
