@@ -121,7 +121,8 @@ button:focus-visible {
     border-radius: 0.4rem;
 }
 
-.card h2 {
+.card h2,
+.card h3 {
     color: #b5ed79;
 }
 
