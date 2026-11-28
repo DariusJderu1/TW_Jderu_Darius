@@ -13,7 +13,6 @@ class HTTPError extends Error {
         this.details = details;
     }
 }
-
 // Generic helper - works with any type T
 async function getJSON(url) {
     // Create an AbortController for the request timeout
