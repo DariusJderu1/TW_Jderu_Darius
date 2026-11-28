@@ -31,3 +31,7 @@ def universities(request):
 
 def galerie(request):
     return render(request, "HTML/galerie.html")
+
+
+def rickmorty(request):
+    return render(request, "HTML/rickmorty.html")
