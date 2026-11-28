@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101820;
+    color: #edf5ef;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+header,
+footer {
+    padding: 1rem;
+    background: #1b2b34;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    color: #b5ed79;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+h1 {
+    color: #b5ed79;
+}
+
+/* Search area */
+#searchForm {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+#searchForm label {
+    flex-basis: 100%;
+}
+
+#queryInput {
+    padding: 0.5rem;
+    border-radius: 0.4rem;
+    border: 1px solid #8ea69b;
+    flex: 1;
+    min-width: 0;
+    background: #f5faf6;
+    color: #101820;
+    font: inherit;
+}
+
+#searchBtn {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border: 1px solid #b5ed79;
+    border-radius: 0.4rem;
+    background: #b5ed79;
+    color: #101820;
+    font: inherit;
+    font-weight: bold;
+}
+
+#searchBtn:hover {
+    background: #d0ffa0;
+}
+
+#searchBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #74d9ef;
+    outline-offset: 3px;
+}
+
+/* Status element */
+#status {
+    min-height: 1.5rem;
+    margin: 0.5rem 0;
+    color: #c6d9cf;
+    overflow-wrap: anywhere;
+}
+
+/* Card grid */
+#results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.card {
+    padding: 1rem;
+    border: 1px solid #567066;
+    border-radius: 0.75rem;
+    background: #1b2b34;
+    overflow-wrap: anywhere;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.4rem;
+}
+
+.card h2 {
+    color: #b5ed79;
+}
+
+footer {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+@media (max-width: 360px) {
+    #results {
+        grid-template-columns: 1fr;
+    }
+
+    #searchBtn {
+        width: 100%;
+    }
+}
