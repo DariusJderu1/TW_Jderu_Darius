@@ -82,3 +82,58 @@ function render(items: Character[]): void {
     items.forEach(item => resultsEl.appendChild(createCard(item)));
     setStatus(`Rezultate încărcate: ${items.length}.`);
 }
+
+const searchForm = document.getElementById("searchForm") as HTMLFormElement;
+const queryInput = document.getElementById("queryInput") as HTMLInputElement;
+const searchBtn = document.getElementById("searchBtn") as HTMLButtonElement;
+
+// Build the request URL with the search parameter
+function buildURL(query: string): string {
+    const BASE_URL = "https://rickandmortyapi.com/api/character";
+    return `${BASE_URL}?name=${encodeURIComponent(query)}`;
+}
+
+async function search(): Promise<void> {
+    const query = queryInput.value.trim();
+
+    if(!query) {
+        setStatus("Introdu un nume de personaj.");
+        return;
+    }
+
+    // Disable the button while the request is in progress
+    searchBtn.disabled = true;
+    setStatus("Se încarcă...");
+    resultsEl.innerHTML = "";
+
+    try {
+        const data = await getJSON<CharacterResponse>(buildURL(query));
+        const items: Character[] = data.results; // extract the array from the response
+        render(items);
+
+        // Save the last search term (Step 8)
+        localStorage.setItem("lastQuery", query);
+
+    } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : "Eroare necunoscută";
+        setStatus(`Încărcarea a eșuat: ${msg}`);
+
+    } finally {
+        searchBtn.disabled = false; // re-enable the button
+    }
+}
+
+searchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    search();
+});
+
+// On page load, restore the previously saved search query
+window.addEventListener("DOMContentLoaded", () => {
+    const lastQuery = localStorage.getItem("lastQuery");
+    if(lastQuery) {
+        queryInput.value = lastQuery;
+        // Optional: trigger the search automatically
+        // search();
+    }
+});
