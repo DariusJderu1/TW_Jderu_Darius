@@ -17,3 +17,23 @@ interface Character {
 interface CharacterResponse {
     results: Character[];
 }
+
+// Generic helper - works with any type T
+async function getJSON<T>(url: string): Promise<T> {
+    // Create an AbortController for the request timeout
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000); // 5000 ms
+
+    try {
+        const response = await fetch(url, { signal: controller.signal });
+
+        // fetch() does NOT reject on 404/500 - we must check ok!
+        if(!response.ok) 
+            throw new Error(`HTTP ${response.status}`);
+
+        return await response.json() as T;
+        
+    } finally {
+        clearTimeout(timer);
+    }
+}
