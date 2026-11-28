@@ -18,6 +18,12 @@ interface CharacterResponse {
     results: Character[];
 }
 
+class HTTPError extends Error {
+    constructor(public status: number, public details: unknown) {
+        super(`HTTP ${status}`);
+    }
+}
+
 // Generic helper - works with any type T
 async function getJSON<T>(url: string): Promise<T> {
     // Create an AbortController for the request timeout
@@ -28,8 +34,10 @@ async function getJSON<T>(url: string): Promise<T> {
         const response = await fetch(url, { signal: controller.signal });
 
         // fetch() does NOT reject on 404/500 - we must check ok!
-        if(!response.ok) 
-            throw new Error(`HTTP ${response.status}`);
+        if(!response.ok) {
+            const details: unknown = await response.json().catch(() => null);
+            throw new HTTPError(response.status, details);
+        }
 
         return await response.json() as T;
         
@@ -115,6 +123,13 @@ async function search(): Promise<void> {
         localStorage.setItem("lastQuery", query);
 
     } catch (err: unknown) {
+        // This API uses 404 with this specific message for an empty search.
+        if (err instanceof HTTPError && err.status === 404 &&
+            typeof err.details === "object" && err.details !== null &&
+            "error" in err.details && err.details.error === "There is nothing here") {
+            render([]);
+            return;
+        }
         const msg = err instanceof Error ? err.message : "Eroare necunoscută";
         setStatus(`Încărcarea a eșuat: ${msg}`);
 

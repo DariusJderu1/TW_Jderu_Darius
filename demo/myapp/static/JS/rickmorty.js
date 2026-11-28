@@ -6,6 +6,14 @@
 // HTTP method: GET
 // Status code seen: 200
 // Fields used: results[].id, results[].name, results[].status, results[].species, results[].image
+class HTTPError extends Error {
+    constructor(status, details) {
+        super(`HTTP ${status}`);
+        this.status = status;
+        this.details = details;
+    }
+}
+
 // Generic helper - works with any type T
 async function getJSON(url) {
     // Create an AbortController for the request timeout
@@ -14,8 +22,10 @@ async function getJSON(url) {
     try {
         const response = await fetch(url, { signal: controller.signal });
         // fetch() does NOT reject on 404/500 - we must check ok!
-        if (!response.ok)
-            throw new Error(`HTTP ${response.status}`);
+        if (!response.ok) {
+            const details = await response.json().catch(() => null);
+            throw new HTTPError(response.status, details);
+        }
         return await response.json();
     }
     finally {
@@ -83,6 +93,13 @@ async function search() {
         localStorage.setItem("lastQuery", query);
     }
     catch (err) {
+        // This API uses 404 with this specific message for an empty search.
+        if (err instanceof HTTPError && err.status === 404 &&
+            typeof err.details === "object" && err.details !== null &&
+            "error" in err.details && err.details.error === "There is nothing here") {
+            render([]);
+            return;
+        }
         const msg = err instanceof Error ? err.message : "Eroare necunoscută";
         setStatus(`Încărcarea a eșuat: ${msg}`);
     }
