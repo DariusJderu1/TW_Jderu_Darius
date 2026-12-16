@@ -46,6 +46,21 @@
 					<a href="{% url 'login' %}" class="btn">Mergi la login</a>
 				</div>
 			</section>
+			<section>
+				<h2>Recenzii</h2>
+				<ul>
+					{% for review in reviews %}
+					<li>
+						<p><strong>{{ review.email }}</strong> ({{ review.date }})</p>
+						<p>Notă: {{ review.rating }}</p>
+						<p>{{ review.comment }}</p>
+					</li>
+					{% empty %}
+					<li>Nu există încă recenzii.</li>
+					{% endfor %}
+				</ul>
+				<a href="{% url 'submit_review' %}">Lasă o recenzie</a>
+			</section>
 		</main>
 
 		<footer>
