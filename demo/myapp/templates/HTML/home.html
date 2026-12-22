@@ -57,6 +57,7 @@
 						<p>Notă: {{ review.rating }}</p>
 						<p>{{ review.comment }}</p>
 						<a href="{% url 'update_review' review.id %}">Editează</a>
+						<a href="{% url 'delete_review' review.id %}">Șterge</a>
 					</li>
 					{% empty %}
 					<li>Nu există încă recenzii.</li>
