@@ -36,6 +36,10 @@
     white-space: pre-wrap;
 }
 
+.post .post-details {
+    margin-top: 20px;
+}
+
 main.container {
     max-width: 100%;
 }

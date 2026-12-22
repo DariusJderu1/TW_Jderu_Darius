@@ -59,6 +59,7 @@
 				<img src="{{ post.image.url }}" alt="{{ post.title }}" class="post-image">
                 
 				<p>{{ post.paragraph }}</p>
+				<a class="btn post-details" href="{% url 'post_detail' post.id %}">Detalii</a>
 			</article>
 			{% endfor %}
 			{% endblock %}
