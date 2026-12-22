@@ -166,3 +166,39 @@ a:focus-visible {
         gap: 10px;
     }
 }
+.reviews {
+    margin: 32px 0;
+    line-height: 1.6;
+}
+.reviews h2 { margin-bottom: 16px; }
+.reviews ul { list-style: none; display: grid; gap: 16px; margin-bottom: 20px; }
+.reviews li {
+    padding: 20px;
+    border: 1px solid #526572;
+    border-radius: 10px;
+    background: #34444f;
+    overflow-wrap: anywhere;
+}
+.reviews p { margin-bottom: 10px; white-space: pre-wrap; }
+.reviews a,
+.reviews a:visited {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid #759bd3;
+    border-radius: 6px;
+    background: #2f5f9f;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+.reviews li a { margin: 8px 10px 4px 0; }
+.reviews a:hover { background: #234879; color: #ffffff; }
+.reviews .review-delete,
+.reviews .review-delete:visited {
+    background: #a52c35;
+    border-color: #df8c93;
+    color: #ffffff;
+}
+.reviews .review-delete:hover { background: #80212a; color: #ffffff; }
+

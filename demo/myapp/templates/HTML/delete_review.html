@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Șterge recenzia | Comunitatea de Tehnologii Web</title>
     <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/review_style.css' %}">
 </head>
-<body>
+<body class="review-page">
     <main>
         <h1>Șterge recenzia</h1>
 
@@ -15,7 +16,7 @@
 
         <form method="post">
             {% csrf_token %}
-            <button type="submit">Șterge</button>
+            <button class="danger" type="submit">Șterge</button>
         </form>
         
         <a href="{% url 'home' %}">Anulează</a>

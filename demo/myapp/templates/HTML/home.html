@@ -6,7 +6,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Acasă | Comunitatea de Tehnologii Web</title>
 		<link rel="stylesheet" href="{% static 'CSS/style.css' %}">
-		<link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+		<link rel="stylesheet" href="{% static 'CSS/home_style.css' %}?v=reviews-2">
 		<link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
 	</head>
 
@@ -48,8 +48,9 @@
 				</div>
 			</section>
 
-			<section>
+			<section class="reviews">
 				<h2>Recenzii</h2>
+
 				<ul>
 					{% for review in reviews %}
 					<li>
@@ -57,12 +58,13 @@
 						<p>Notă: {{ review.rating }}</p>
 						<p>{{ review.comment }}</p>
 						<a href="{% url 'update_review' review.id %}">Editează</a>
-						<a href="{% url 'delete_review' review.id %}">Șterge</a>
+						<a class="review-delete" href="{% url 'delete_review' review.id %}">Șterge</a>
 					</li>
 					{% empty %}
 					<li>Nu există încă recenzii.</li>
 					{% endfor %}
 				</ul>
+                
 				<a href="{% url 'submit_review' %}">Lasă o recenzie</a>
 			</section>
 		</main>
