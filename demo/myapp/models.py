@@ -23,3 +23,4 @@ class Post(models.Model):
     post_date = models.DateField()
     image = models.ImageField(upload_to='static/posts/')
     paragraph = models.TextField(max_length=5000)
+    more_details_for_the_dedicated_page = models.TextField(max_length=1000, default=' ')
