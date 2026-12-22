@@ -16,3 +16,10 @@ class Review(models.Model):
 
     def delete_review(self):
         self.delete()
+
+
+class Post(models.Model):
+    title = models.CharField(max_length=200)
+    post_date = models.DateField()
+    image = models.ImageField(upload_to='static/posts/')
+    paragraph = models.TextField(max_length=5000)
