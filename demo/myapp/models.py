@@ -13,3 +13,6 @@ class Review(models.Model):
         self.rating = rating
         self.comment = comment
         self.save()
+
+    def delete_review(self):
+        self.delete()
