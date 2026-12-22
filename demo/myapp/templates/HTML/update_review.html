@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editează recenzia | Comunitatea de Tehnologii Web</title>
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+</head>
+<body>
+    <main>
+        <h1>Editează recenzia</h1>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Salvează modificările</button>
+        </form>
+        
+        <a href="{% url 'home' %}">Înapoi acasă</a>
+    </main>
+</body>
+</html>
