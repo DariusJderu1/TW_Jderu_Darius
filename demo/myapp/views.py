@@ -78,3 +78,8 @@ def delete_review(request, review_id):
         return redirect('home')
     
     return render(request, 'HTML/delete_review.html', {'review': review})
+
+
+def post_detail(request, post_id):
+    post = get_object_or_404(Post, pk=post_id)
+    return render(request, 'HTML/post_detail.html', {'post': post})
