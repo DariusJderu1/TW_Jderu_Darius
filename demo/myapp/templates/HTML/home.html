@@ -48,6 +48,20 @@
 				</div>
 			</section>
 
+			{% block content %}
+			{% for post in posts %}
+			<article class="post">
+				<h2 class="post-title">{{ post.title }}</h2>
+
+				<p id="post-date-{{ post.id }}">Publicat pe {{ post.post_date }}</p>
+
+				<img src="{{ post.image.url }}" alt="{{ post.title }}" class="post-image">
+                
+				<p>{{ post.paragraph }}</p>
+			</article>
+			{% endfor %}
+			{% endblock %}
+
 			<section class="reviews">
 				<h2>Recenzii</h2>
 
