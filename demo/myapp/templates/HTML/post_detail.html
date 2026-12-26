@@ -1,23 +1,27 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ post.title }}</title>
     <!-- Add links to CSS files or other static files here -->
+    <link rel="stylesheet" href="{% static 'CSS/post_detail_style.css' %}">
 </head>
 <body>
-    <h1>{{ post.title }}</h1>
+    <main class="post-detail">
+        <h1>{{ post.title }}</h1>
 
-    <p>Publicat pe {{ post.post_date }}</p>
+        <p class="post-date">Publicat pe {{ post.post_date }}</p>
 
-    <img src="{{ post.image.url }}" alt="{{ post.title }}">
+        <img src="{{ post.image.url }}" alt="{{ post.title }}">
 
-    <p>{{ post.paragraph }}</p>
+        <p class="post-text">{{ post.paragraph }}</p>
 
-    <!-- Only show additional details for the post details page -->
-    <p>{{ post.more_details_for_the_dedicated_page }}</p>
-    
-    <a href="{% url 'home' %}">Înapoi acasă</a>
+        <!-- Only show additional details for the post details page -->
+        <p class="post-text">{{ post.more_details_for_the_dedicated_page }}</p>
+        
+        <a href="{% url 'home' %}">Înapoi acasă</a>
+    </main>
 </body>
 </html>
